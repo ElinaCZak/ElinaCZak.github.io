@@ -289,7 +289,15 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   .term li { grid-template-columns: 4.75rem 1fr; gap: .75rem; }
   .contact-links { gap: .9rem; }
   .contact-links li { grid-template-columns: 1fr; gap: 0; }
-  .hero-content { margin-top: -10vh; }
+  /* Shorter hero on phones: name in the top third, top of About peeks in at the bottom */
+  .hero {
+    min-height: 70vh; min-height: 70svh;
+    align-items: flex-start;
+    padding: calc(var(--nav-height) + 16vh) 0 2rem;
+    padding: calc(var(--nav-height) + 16svh) 0 2rem;
+  }
+  .hero-content { margin-top: 0; }
+  .section#about { padding-top: 3.5rem; }
 
   /* bigger tap areas for text links */
   .contact-links a, .link-row a {
