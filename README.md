@@ -16,7 +16,6 @@ Live address (once published): **https://elinaczak.github.io/**
 | `css/taylor.css` | Extra styles for the visualizer. | Rarely |
 | `favicon.svg`, `apple-touch-icon.png` | The ∫ tab icon and the iPhone home-screen icon. | No |
 | `images/og-image.png` | The preview image shown when the link is shared (1200×630). | If you redesign it |
-| `Zak_2026_Who_Is_Generative_AI_For_PREPRINT.pdf` | Your preprint, opened by "Read preprint". | When you swap in the OSF DOI link (in `index.html`) |
 | `resume.pdf` | Your resume. **Add this file yourself.** | When it changes |
 
 ## Preview it
@@ -30,7 +29,7 @@ Live address (once published): **https://elinaczak.github.io/**
 
 Each section starts with a banner comment like `<!-- ===== PROJECTS ===== -->`. Press **Ctrl+F** to jump to one.
 
-- **Change a link.** Edit the address inside `href="..."`. For example, to switch "Read preprint" to the OSF DOI, replace the PDF file name with the DOI link.
+- **Change a link.** Edit the address inside `href="..."`. For example, the resume button uses `href="resume.pdf"`.
 - **Add a favourite result.** Copy one `<div class="result">` block and change its text. Write the formula between `$$ ... $$` in normal LaTeX, with single backslashes (`\frac`).
 - **Add a course.** Copy one `<li>` line inside a term and change the code and name.
 - **Add a project.** Copy one `<article class="project">` block. If the project was listed under "Building next", delete it there.
@@ -39,7 +38,7 @@ Each section starts with a banner comment like `<!-- ===== PROJECTS ===== -->`. 
 ## Put it online with GitHub Pages (free)
 
 1. On GitHub (signed in as **ElinaCZak**), click **+ → New repository**. Name it exactly `ElinaCZak.github.io` and make it **Public**.
-2. Click **uploading an existing file**. Drag in everything **except** the empty `Personal Site` file: `index.html`, `taylor.html`, `favicon.svg`, `apple-touch-icon.png`, `resume.pdf`, `Zak_2026_Who_Is_Generative_AI_For_PREPRINT.pdf`, `README.md`, and the `css`, `js` and `images` folders. Click **Commit changes**.
+2. Click **uploading an existing file**. Drag in everything **except** the empty `Personal Site` file: `index.html`, `taylor.html`, `favicon.svg`, `apple-touch-icon.png`, `resume.pdf`, `README.md`, and the `css`, `js` and `images` folders. Click **Commit changes**.
 3. Go to **Settings → Pages**. Choose **Deploy from a branch**, then **main** and **/ (root)**, and click **Save**.
 4. After a minute or two, visit https://elinaczak.github.io/
 5. **Check the link preview:** paste your URL into LinkedIn's Post Inspector (linkedin.com/post-inspector). It also refreshes LinkedIn's cached copy after you make changes.
