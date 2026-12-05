@@ -24,15 +24,21 @@
   <meta property="og:image:alt" content="Elina Zak: Math student at Waterloo. Currently proving things that were settled in 1821." />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Lets the stylesheet know JavaScript is on (for the gentle fade-ins) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Gentle fade-ins: only switched on when JavaScript runs.
+       If js/main.js ever fails to load, everything is shown after 3 seconds anyway. -->
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (!window.__siteReady) document.documentElement.classList.remove("js");
+    }, 3000);
+  </script>
 
   <!-- Fonts: STIX Two Text (serif headings), Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
-  <!-- KaTeX: renders LaTeX math -->
+  <!-- KaTeX: turns $$ ... $$ into rendered math -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -40,12 +46,20 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!--
+    HOW TO EDIT THIS PAGE
+    All the text is written right here in this file. Find the section you
+    want (they're marked with ===== banners), change the words between the
+    tags, save, and refresh the browser (F5).
+    Math goes between $$ and $$, written in LaTeX, for example $$e^{i\pi} + 1 = 0$$
+  -->
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
-      <a class="nav-name" href="#top" data-field="name"></a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <a class="nav-name" href="#top" aria-label="Elina Zak, back to top">Elina Zak</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links">
@@ -60,70 +74,200 @@
     </nav>
   </header>
 
+  <!-- ===== HERO ===== -->
   <section class="hero" id="top">
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-content container">
-      <h1 class="hero-name" data-field="name"></h1>
-      <p class="hero-tagline" data-field="tagline"></p>
+      <h1 class="hero-name">Elina Zak</h1>
+      <p class="hero-tagline">Math student at Waterloo. Currently proving things that were settled in 1821.</p>
     </div>
   </section>
 
   <main id="main">
-    <noscript>
-      <p class="container noscript">This site needs JavaScript turned on to show its content.</p>
-    </noscript>
 
-    <!-- Section headings live here; everything else comes from js/content.js -->
+    <!-- ===== ABOUT ===== -->
     <section class="section container" id="about">
       <h2>About</h2>
-      <p class="prose" data-field="about"></p>
+      <p class="prose">I'm a first-year Mathematics student at the University of Waterloo. I'm happiest working on proofs and calculus, the moments where an idea that looked complicated turns out to follow from something simple. I'm exploring where pure math leads, from analysis to research to its applications in science and finance. Outside of math, I compete with the UW Powerlifting Team, train with the UW Strength Club, run the UWaterloo Roblox Club, and paint.</p>
     </section>
 
+    <!-- ===== FAVOURITE RESULTS: copy one <div class="result"> block to add another ===== -->
     <section class="section container" id="results">
       <h2>Favourite results</h2>
-      <div class="results" id="results-list"></div>
+      <div class="results">
+        <div class="result">
+          <div class="result-formula">$$\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$$</div>
+          <h3>Fundamental Theorem of Calculus</h3>
+          <p>Differentiation and integration undo each other. Newton and Leibniz then spent years arguing over who noticed first.</p>
+        </div>
+        <div class="result">
+          <div class="result-formula">$$e^{i\pi} + 1 = 0$$</div>
+          <h3>Euler's Identity</h3>
+          <p>Five fundamental constants, one equation. Overexposed on mugs, but it earned it.</p>
+        </div>
+        <div class="result">
+          <div class="result-formula">$$\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$$</div>
+          <h3>The Basel Problem</h3>
+          <p>Add up the reciprocals of the squares and π shows up uninvited.</p>
+        </div>
+        <div class="result">
+          <div class="result-formula">$$\sqrt{2} \notin \mathbb{Q}$$</div>
+          <h3>The Irrationality of √2</h3>
+          <p>The first proof that made me want more. The Pythagoreans reportedly took it worse.</p>
+        </div>
+      </div>
     </section>
 
+    <!-- ===== RESEARCH ===== -->
     <section class="section container" id="research">
       <h2>Research</h2>
-      <article class="citation" id="research-entry"></article>
+      <article class="citation">
+        <p class="cite-status">Preprint · Submitted to OSF Preprints · 2026</p>
+        <h3 class="cite-title">Who Is Generative AI For? A Review of Education, Access, and the Emerging Generative AI Divide</h3>
+        <p class="cite-author">Elina Zak (sole author)</p>
+        <p class="cite-summary">A narrative review asking two separate questions: who uses generative AI, and who benefits from it. Survey data show adoption is strongly stratified by education, yet randomized and field experiments find the largest productivity gains often go to less experienced workers. The review calls this a usage–benefit paradox and identifies five mechanisms behind the gap.</p>
+        <div class="link-row">
+          <!-- Switch this to your OSF DOI later, e.g. https://doi.org/10.31219/osf.io/xxxxx -->
+          <a href="Zak_2026_Who_Is_Generative_AI_For_PREPRINT.pdf" target="_blank" rel="noopener" aria-label="Read preprint (PDF, opens in a new tab)">Read preprint →</a>
+          <a href="https://orcid.org/0009-0007-0731-7843" target="_blank" rel="noopener" aria-label="ORCID profile (opens in a new tab)">ORCID →</a>
+        </div>
+      </article>
     </section>
 
+    <!-- ===== PROJECTS: copy one <article class="project"> block to add a project ===== -->
     <section class="section container" id="projects">
       <h2>Projects</h2>
-      <div class="projects" id="projects-list"></div>
+      <div class="projects">
+
+        <article class="project">
+          <p class="project-date">Dec 2026</p>
+          <div>
+            <h3>Taylor Series Visualizer</h3>
+            <p class="project-desc">An interactive tool for exploring Taylor polynomials of sin x, cos x, eˣ and ln(1+x). Choose a centre and a number of terms, and the approximation and its formula update live.</p>
+            <div class="project-meta">
+              <span class="tags">JavaScript · LaTeX · Calculus</span>
+              <a class="btn-outline" href="taylor.html" aria-label="Open the visualizer: Taylor Series Visualizer">Open the visualizer →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="project-date">May 2026</p>
+          <div>
+            <h3>RepCoach AI</h3>
+            <p class="project-desc">A strength training app for powerlifters and weightlifters. Lifters plan workouts, log sets with exact weights, follow structured weekly programs and track progress over time.</p>
+            <div class="project-meta">
+              <span class="tags">Base44 · AI-assisted development</span>
+              <a class="btn-outline" href="https://exuberant-beacon-student-path.base44.app" target="_blank" rel="noopener noreferrer" aria-label="Try the app: RepCoach AI (opens in a new tab)">Try the app →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="project-date">May 2026</p>
+          <div>
+            <h3>PathFinder</h3>
+            <p class="project-desc">A university planning guide with a program-matching questionnaire, program explorer, scholarship finder and application tracker.</p>
+            <div class="project-meta">
+              <span class="tags">Base44 · AI-assisted development</span>
+              <a class="btn-outline" href="https://yellow-path-find-go.base44.app" target="_blank" rel="noopener noreferrer" aria-label="Try the app: PathFinder (opens in a new tab)">Try the app →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="project-date">June 2026</p>
+          <div>
+            <h3>BloomBudget</h3>
+            <p class="project-desc">A gamified personal finance app where tracking spending and hitting savings goals grows a tropical garden, from seedlings to a full ecosystem.</p>
+            <div class="project-meta">
+              <span class="tags">Base44 · Product design</span>
+              <a class="btn-outline" href="https://talented-grow-your-wealth.base44.app" target="_blank" rel="noopener noreferrer" aria-label="Try the app: BloomBudget (opens in a new tab)">Try the app →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <p class="project-date">2026</p>
+          <div>
+            <h3>GlowLog</h3>
+            <p class="project-desc">An AI-powered skincare journal that tracks daily skin progress, shows which products are working, and gives personalized insights.</p>
+            <div class="project-meta">
+              <span class="tags">Base44 · AI-assisted development</span>
+              <a class="btn-outline" href="https://perky-glow-log-daily.base44.app" target="_blank" rel="noopener noreferrer" aria-label="Try the app: GlowLog (opens in a new tab)">Try the app →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
       <h3 class="subhead">Building next</h3>
-      <ul class="plain-list" id="next-list"></ul>
+      <ul class="plain-list">
+        <li><strong>Epsilon-Delta Explorer</strong><span class="note"> — An interactive take on the definition of a limit.</span></li>
+        <li><strong>Riemann Sum Visualizer</strong><span class="note"> — Rectangles, approaching an integral.</span></li>
+        <li><strong>Fourier Series Drawing Machine</strong><span class="note"> — Draws anything using only rotating circles. Impressive, slightly unsettling.</span></li>
+      </ul>
     </section>
 
+    <!-- ===== COURSEWORK ===== -->
     <section class="section container" id="coursework">
       <h2>Coursework</h2>
-      <div class="terms" id="terms"></div>
-      <p class="quiet" data-field="tools"></p>
+      <div class="terms">
+        <div class="term">
+          <h3>Fall 2026</h3>
+          <ul>
+            <li><span class="course-code">MATH 135</span><span>Algebra for Honours Mathematics</span></li>
+            <li><span class="course-code">MATH 137</span><span>Calculus 1 for Honours Mathematics</span></li>
+            <li><span class="course-code">CS 115</span><span>Introduction to Computer Science 1</span></li>
+            <li><span class="course-code">ENGL 119</span><span>Communications in Mathematics &amp; Computer Science</span></li>
+          </ul>
+        </div>
+        <div class="term">
+          <h3>Winter 2027</h3>
+          <ul>
+            <li><span class="course-code">MATH 136</span><span>Linear Algebra 1 for Honours Mathematics</span></li>
+            <li><span class="course-code">MATH 138</span><span>Calculus 2 for Honours Mathematics</span></li>
+            <li><span class="course-code">CS 116</span><span>Introduction to Computer Science 2</span></li>
+            <li><span class="course-code">BIOL 239</span><span>Genetics</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="quiet">Tools: Python, Racket, JavaScript, LaTeX</p>
     </section>
 
+    <!-- ===== BEYOND MATH ===== -->
     <section class="section container" id="beyond">
       <h2>Beyond math</h2>
-      <ul class="plain-list" id="beyond-list"></ul>
+      <ul class="plain-list">
+        <li><strong>UW Powerlifting Team</strong><span class="role"> (Member)</span><span class="note"> — Competing, and accidentally generating a dataset I can't stop analysing.</span></li>
+        <li><strong>UW Strength Club, UWSC</strong><span class="role"> (Member)</span><span class="note"> — Training. Mostly a lot of picking things up and putting them down.</span></li>
+        <li><strong>UWaterloo Roblox Club</strong><span class="role"> (President)</span><span class="note"> — Yes, really. Game design, scripting and the delicate art of herding university students.</span></li>
+        <li><strong>Painting</strong><span class="note"> — The one place I'm not expected to be precise.</span></li>
+      </ul>
     </section>
 
+    <!-- ===== CONTACT + RESUME ===== -->
     <section class="section container" id="contact">
       <h2>Contact</h2>
-      <p class="prose" id="contact-line"></p>
-      <ul class="contact-links" id="contact-list"></ul>
-      <a class="btn" id="resume-link" href="resume.pdf" download>Download resume (PDF)</a>
+      <p class="prose">Open to co-op and research roles. I reply faster than my proofs get marked.</p>
+      <ul class="contact-links">
+        <li><span class="contact-label">Email</span><a href="mailto:elinacaprettazak@gmail.com">elinacaprettazak@gmail.com</a></li>
+        <li><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/elina-zak" target="_blank" rel="noopener">linkedin.com/in/elina-zak</a></li>
+        <li><span class="contact-label">GitHub</span><a href="https://github.com/ElinaCZak" target="_blank" rel="noopener">github.com/ElinaCZak</a></li>
+        <li><span class="contact-label">ORCID</span><a href="https://orcid.org/0009-0007-0731-7843" target="_blank" rel="noopener">orcid.org/0009-0007-0731-7843</a></li>
+      </ul>
+      <a class="btn" href="resume.pdf" download>Download resume (PDF)</a>
     </section>
   </main>
 
+  <!-- ===== FOOTER ===== -->
   <footer class="site-footer">
     <div class="container">
-      <p id="footer-line"></p>
-      <p id="footer-copy"></p>
+      <p>Built with plain HTML, CSS and an unreasonable amount of LaTeX.</p>
+      <p>© 2026 Elina Zak</p>
     </div>
   </footer>
 
-  <!-- Order matters: content first, then the scripts that use it -->
-  <script defer src="js/content.js"></script>
   <script defer src="js/hero-animation.js"></script>
   <script defer src="js/main.js"></script>
 </body>

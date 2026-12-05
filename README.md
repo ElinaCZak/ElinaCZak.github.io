@@ -7,17 +7,16 @@ Live address (once published): **https://elinaczak.github.io/**
 
 | File | What it's for | Will you edit it? |
 |---|---|---|
-| `js/content.js` | **All the main page's text**: about, results, research, projects, coursework, contact. | **Yes, this is the main one** |
-| `index.html` | The main page's skeleton: section headings, menu, and the link-preview tags. | Rarely |
+| `index.html` | **All the main page's text** (about, results, research, projects, coursework, contact), plus the menu and link-preview tags. | **Yes, this is the main one** |
 | `css/style.css` | How everything looks: colours and fonts (at the top), spacing, and the phone layout. | Sometimes |
-| `js/main.js` | Builds the main page from `content.js`. Also runs the LaTeX, phone menu, fade-ins and nav highlight. | No |
+| `js/main.js` | The interactive extras only: renders the LaTeX, runs the phone menu, fade-ins and nav highlight. The page still reads fine without it. | No |
 | `js/hero-animation.js` | The curve and tangent line behind your name. | Only to tweak it |
 | `taylor.html` | The Taylor Series Visualizer page. | Rarely |
 | `js/taylor.js` | The visualizer's math (coefficients, Horner's method) and graph drawing. | Only to add functions |
 | `css/taylor.css` | Extra styles for the visualizer. | Rarely |
 | `favicon.svg`, `apple-touch-icon.png` | The ∫ tab icon and the iPhone home-screen icon. | No |
 | `images/og-image.png` | The preview image shown when the link is shared (1200×630). | If you redesign it |
-| `Zak_2026_Who_Is_Generative_AI_For_PREPRINT.pdf` | Your preprint, opened by "Read preprint". | When you swap in the OSF DOI link (in `content.js`) |
+| `Zak_2026_Who_Is_Generative_AI_For_PREPRINT.pdf` | Your preprint, opened by "Read preprint". | When you swap in the OSF DOI link (in `index.html`) |
 | `resume.pdf` | Your resume. **Add this file yourself.** | When it changes |
 
 ## Preview it
@@ -27,13 +26,15 @@ Live address (once published): **https://elinaczak.github.io/**
 - To see the phone layout: press **F12**, then **Ctrl+Shift+M**.
 - The visualizer accepts settings in the address, e.g. `taylor.html?f=ln&a=0&n=8` (`f` is `sin`, `cos`, `exp` or `ln`).
 
-## Common edits (in `js/content.js`)
+## Common edits (all in `index.html`)
 
-- **Fill a placeholder link.** Paste the URL between the quotes. Any link left as `""` shows "(link coming soon)".
-- **Add a favourite result.** Copy a `{ name, formula, note }` block. In formulas, double every backslash: `\frac` becomes `\\frac`.
-- **Add a course.** Add `{ code: "MATH 237", name: "Calculus 3 for Honours Mathematics" },` to a term.
-- **Finish a "Building next" project.** Delete it from `buildingNext` and add a full entry to `projects`.
-- **If the page goes blank**, there's probably a missing comma or quote. Press F12 → **Console** to find the line.
+Each section starts with a banner comment like `<!-- ===== PROJECTS ===== -->`. Press **Ctrl+F** to jump to one.
+
+- **Change a link.** Edit the address inside `href="..."`. For example, to switch "Read preprint" to the OSF DOI, replace the PDF file name with the DOI link.
+- **Add a favourite result.** Copy one `<div class="result">` block and change its text. Write the formula between `$$ ... $$` in normal LaTeX, with single backslashes (`\frac`).
+- **Add a course.** Copy one `<li>` line inside a term and change the code and name.
+- **Add a project.** Copy one `<article class="project">` block. If the project was listed under "Building next", delete it there.
+- **If something looks broken**, a tag was probably left unclosed. VS Code highlights matching tags when you click on one.
 
 ## Put it online with GitHub Pages (free)
 
