@@ -14,6 +14,7 @@
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext("2d");
   const hero = canvas.parentElement;
+  const content = hero.querySelector(".hero-content"); // the name + tagline block
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Colours come from the CSS, so changing --accent changes the tangent too
@@ -23,8 +24,8 @@
   const TRACE_TIME = 16;   // seconds to draw one curve
   const HOLD_TIME = 2.5;   // seconds to rest on the finished curve
   const FADE_TIME = 2.5;   // seconds to fade out
-  const CURVE_ALPHA = 0.2; // faintness of the curve
-  const TANGENT_ALPHA = 0.6;
+  const CURVE_ALPHA = 0.16; // faintness of the curve (it passes behind the text, so keep it low)
+  const TANGENT_ALPHA = 0.5;
 
   // f(u) = Σ a_k sin(2π w_k u + p_k), for u in [0, 1]
   const WAVES = [
@@ -79,9 +80,14 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     x0 = -0.04 * W;          // start just off the left edge
-    span = 1.08 * W;         // end just off the right edge
-    cy = H * 0.72;           // curve sits below the name
-    amp = Math.min(H * 0.12, W * 0.18, 120); // gentler on narrow screens
+    span = 1.08 * W;         // end just off the right edge, so it fills the full width
+    // The curve weaves through the middle of the name + tagline block
+    cy = H * 0.45;
+    if (content) {
+      const h = hero.getBoundingClientRect(), c = content.getBoundingClientRect();
+      if (c.height > 0) cy = c.top - h.top + c.height * 0.45;
+    }
+    amp = Math.min(H * 0.2, W * 0.3, 190); // big enough to pass above and below the text
     tanLen = Math.max(140, Math.min(W * 0.24, 300));
   }
 
@@ -211,11 +217,13 @@
   function onResize() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (hero.clientWidth === W && hero.clientHeight === H) return;
       setup();
       if (reduceMotion) drawStatic(); else draw();
     }, 150);
   }
-  if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(hero);
-  else window.addEventListener("resize", onResize);
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(onResize);
+    ro.observe(hero);
+    if (content) ro.observe(content); // e.g. when the web fonts finish loading
+  } else window.addEventListener("resize", onResize);
 })();
