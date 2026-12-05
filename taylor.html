@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taylor Series Visualizer · Elina Zak</title>
+  <meta name="description" content="An interactive Taylor Series Visualizer for sin x, cos x, eˣ and ln(1+x), by Elina Zak." />
+  <meta name="theme-color" content="#0B1A33" />
+  <link rel="canonical" href="https://elinaczak.github.io/taylor.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Link preview card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Elina Zak" />
+  <meta property="og:title" content="Taylor Series Visualizer · Elina Zak" />
+  <meta property="og:description" content="Watch polynomials impersonate functions, one term at a time." />
+  <meta property="og:url" content="https://elinaczak.github.io/taylor.html" />
+  <meta property="og:image" content="https://elinaczak.github.io/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/taylor.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-name" href="index.html">← Elina Zak</a>
+      <a class="nav-plain" href="index.html#projects">All projects</a>
+    </nav>
+  </header>
+
+  <main class="container tool" id="main">
+    <h1>Taylor Series Visualizer</h1>
+    <p class="tool-note">Watch polynomials impersonate functions, one term at a time.</p>
+
+    <div class="controls">
+      <div class="control control-fn">
+        <span class="control-label" id="fn-label">Function</span>
+        <div class="segmented" role="group" aria-labelledby="fn-label">
+          <button type="button" data-fn="sin" data-tex="\sin x">sin x</button>
+          <button type="button" data-fn="cos" data-tex="\cos x">cos x</button>
+          <button type="button" data-fn="exp" data-tex="e^x">e^x</button>
+          <button type="button" data-fn="ln" data-tex="\ln(1+x)">ln(1+x)</button>
+        </div>
+      </div>
+
+      <div class="control">
+        <label class="control-label" for="centre">Centre <em>a</em> = <output id="centre-val" for="centre"></output></label>
+        <input type="range" id="centre" min="-6" max="6" step="0.25" value="0" />
+      </div>
+
+      <div class="control">
+        <label class="control-label" for="terms">Terms: up to degree <em>n</em> = <output id="terms-val" for="terms"></output></label>
+        <input type="range" id="terms" min="0" max="20" step="1" value="5" />
+      </div>
+    </div>
+
+    <figure class="graph">
+      <canvas id="graph" role="img" aria-label="Graph of the function and its Taylor polynomial"></canvas>
+      <figcaption class="legend">
+        <span><i class="swatch swatch-f"></i><span id="legend-f">f(x)</span></span>
+        <span><i class="swatch swatch-t"></i><span id="legend-t">Taylor polynomial</span></span>
+        <span class="legend-hint">Click or tap the graph to move the centre.</span>
+      </figcaption>
+    </figure>
+
+    <div class="poly" id="poly" aria-live="polite"></div>
+    <div class="general" id="general"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with plain HTML, CSS and an unreasonable amount of LaTeX.</p>
+      <p>© 2026 Elina Zak</p>
+    </div>
+  </footer>
+
+  <script defer src="js/taylor.js"></script>
+</body>
+</html>

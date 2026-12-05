@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elina Zak · Mathematics, University of Waterloo</title>
+  <meta name="description" content="Elina Zak, first-year Mathematics student at the University of Waterloo. Proofs, calculus, and where pure math leads." />
+  <meta name="theme-color" content="#0B1A33" />
+  <link rel="canonical" href="https://elinaczak.github.io/" />
+
+  <!-- Browser tab icon (∫) and iPhone home-screen icon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Link preview card (LinkedIn, iMessage, Slack, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Elina Zak" />
+  <meta property="og:title" content="Elina Zak · Mathematics, University of Waterloo" />
+  <meta property="og:description" content="Math student at Waterloo. Currently proving things that were settled in 1821." />
+  <meta property="og:url" content="https://elinaczak.github.io/" />
+  <meta property="og:image" content="https://elinaczak.github.io/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Elina Zak: Math student at Waterloo. Currently proving things that were settled in 1821." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Lets the stylesheet know JavaScript is on (for the gentle fade-ins) -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Fonts: STIX Two Text (serif headings), Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX: renders LaTeX math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-name" href="#top" data-field="name"></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#coursework">Coursework</a></li>
+        <li><a href="#beyond">Beyond math</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content container">
+      <h1 class="hero-name" data-field="name"></h1>
+      <p class="hero-tagline" data-field="tagline"></p>
+    </div>
+  </section>
+
+  <main id="main">
+    <noscript>
+      <p class="container noscript">This site needs JavaScript turned on to show its content.</p>
+    </noscript>
+
+    <!-- Section headings live here; everything else comes from js/content.js -->
+    <section class="section container" id="about">
+      <h2>About</h2>
+      <p class="prose" data-field="about"></p>
+    </section>
+
+    <section class="section container" id="results">
+      <h2>Favourite results</h2>
+      <div class="results" id="results-list"></div>
+    </section>
+
+    <section class="section container" id="research">
+      <h2>Research</h2>
+      <article class="citation" id="research-entry"></article>
+    </section>
+
+    <section class="section container" id="projects">
+      <h2>Projects</h2>
+      <div class="projects" id="projects-list"></div>
+      <h3 class="subhead">Building next</h3>
+      <ul class="plain-list" id="next-list"></ul>
+    </section>
+
+    <section class="section container" id="coursework">
+      <h2>Coursework</h2>
+      <div class="terms" id="terms"></div>
+      <p class="quiet" data-field="tools"></p>
+    </section>
+
+    <section class="section container" id="beyond">
+      <h2>Beyond math</h2>
+      <ul class="plain-list" id="beyond-list"></ul>
+    </section>
+
+    <section class="section container" id="contact">
+      <h2>Contact</h2>
+      <p class="prose" id="contact-line"></p>
+      <ul class="contact-links" id="contact-list"></ul>
+      <a class="btn" id="resume-link" href="resume.pdf" download>Download resume (PDF)</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-line"></p>
+      <p id="footer-copy"></p>
+    </div>
+  </footer>
+
+  <!-- Order matters: content first, then the scripts that use it -->
+  <script defer src="js/content.js"></script>
+  <script defer src="js/hero-animation.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

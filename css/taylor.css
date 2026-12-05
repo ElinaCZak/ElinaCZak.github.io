@@ -1,0 +1,81 @@
+/* =====================================================================
+   taylor.css: extra styles for the Taylor Series Visualizer page
+   (everything else comes from style.css)
+   ===================================================================== */
+
+.site-header { background: rgba(11, 26, 51, 0.92); border-bottom-color: var(--rule); }
+.nav-plain { color: var(--muted); font-size: .9rem; text-decoration: none; padding: .6rem 0; }
+.nav-plain:hover { color: var(--text); }
+
+.tool { padding-top: calc(var(--nav-height) + 3.5rem); }
+.tool h1 { font-size: clamp(2.2rem, 5.5vw, 3.25rem); }
+.tool-note { color: var(--muted); font-size: 1.1rem; margin-top: .75rem; max-width: 36rem; }
+
+/* ---------- Controls ---------- */
+.controls {
+  display: grid; grid-template-columns: auto 1fr 1fr; gap: 1.5rem 2.5rem;
+  align-items: end; margin: 2.75rem 0 1.75rem;
+}
+.control { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.control-label { color: var(--muted); font-size: .9rem; }
+.control-label output { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 500; }
+.control-label em { font-family: var(--font-heading); font-size: 1.05em; }
+
+.segmented {
+  display: inline-flex; flex-wrap: wrap;
+  border: 1px solid var(--rule); border-radius: 999px; padding: 3px;
+}
+.segmented button {
+  min-height: 40px; padding: .35rem 1rem;
+  background: transparent; color: var(--muted);
+  border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 1rem;
+  transition: background .2s, color .2s;
+}
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-pressed="true"] { background: rgba(95, 211, 188, .14); color: var(--text); }
+.segmented .katex { font-size: 1em; }
+
+input[type="range"] {
+  width: 100%; height: 2rem; margin: 0;
+  accent-color: var(--accent); cursor: pointer;
+  background: transparent;
+}
+
+/* ---------- Graph ---------- */
+.graph { margin: 0; }
+#graph {
+  display: block; width: 100%; aspect-ratio: 3 / 2;
+  border: 1px solid var(--rule); border-radius: 10px;
+  background: rgba(245, 247, 250, .015);
+  cursor: crosshair; touch-action: manipulation;
+}
+.legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
+  margin-top: .9rem; font-size: .88rem; color: var(--muted);
+}
+.legend > span { display: inline-flex; align-items: center; gap: .5rem; }
+.swatch { display: inline-block; width: 22px; height: 2px; border-radius: 2px; }
+.swatch-f { background: rgba(245, 247, 250, .85); }
+.swatch-t { background: var(--accent); height: 2.5px; }
+.legend-hint { margin-left: auto; color: var(--faint); }
+
+/* ---------- Formulas ---------- */
+.poly {
+  margin-top: 2.25rem; font-size: 1.2rem; line-height: 2.6;
+  min-height: 2.6rem;
+}
+.general { margin-top: 1rem; color: var(--muted); font-size: 1rem; }
+.general .katex-display { margin: .5rem 0 0; text-align: left; }
+.general .katex-display > .katex { text-align: left; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .controls { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.25rem; }
+  .segmented { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 14px; }
+  .segmented button { min-height: 44px; padding: .35rem .25rem; border-radius: 11px; }
+  input[type="range"] { height: 2.75rem; }
+  #graph { aspect-ratio: 1 / 1; }
+  .legend-hint { margin-left: 0; width: 100%; }
+  .poly { font-size: 1.05rem; }
+}
