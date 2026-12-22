@@ -7,7 +7,7 @@ Live address (once published): **https://elinaczak.github.io/**
 
 | File | What it's for | Will you edit it? |
 |---|---|---|
-| `index.html` | **All the main page's text** (about, results, research, projects, coursework, contact), plus the menu and link-preview tags. | **Yes, this is the main one** |
+| `index.html` | **All the main page's text** (about, results, projects, coursework, contact), plus the menu and link-preview tags. | **Yes, this is the main one** |
 | `css/style.css` | How everything looks: colours and fonts (at the top), spacing, and the phone layout. | Sometimes |
 | `js/main.js` | The interactive extras only: renders the LaTeX, runs the phone menu, fade-ins and nav highlight. The page still reads fine without it. | No |
 | `js/hero-animation.js` | The curve and tangent line behind your name. | Only to tweak it |
